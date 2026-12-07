@@ -24,7 +24,8 @@ PHONE = "253-617-5848"
 PHONE_TEL = "+12536175848"
 EMAIL = "ashlyn@yourseniortech.com"          # forms + Executive Director
 SUPPORT_EMAIL = "support@yourseniortech.com" # general questions
-FORM_ACTION = f"https://formsubmit.co/{EMAIL}"
+WEB3FORMS_KEY = "c3897940-866a-4abb-a46a-ae58b444bd0f"  # from web3forms.com, created for EMAIL above
+FORM_ACTION = "https://api.web3forms.com/submit"
 DONATE_URL = "https://givebutter.com/senior-tech-foundation"
 CANDID_URL = "https://app.candid.org/profile/16534654/senior-tech-foundation-41-3502697/?pkId=623db530-bc49-486c-adfc-15c1859d2234"
 CANDID_SEAL = "https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/16534654/svg"
@@ -313,11 +314,13 @@ def faq_block(items):
 
 
 def hidden_fields(subject, form_name):
-    return f"""<input type="hidden" name="_subject" value="{e(subject)}">
-<input type="hidden" name="_next" value="{abs_url('/thank-you/')}">
-<input type="hidden" name="_template" value="table">
+    return f"""<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+<input type="hidden" name="subject" value="{e(subject)}">
+<input type="hidden" name="from_name" value="{e(ORG)} website">
+<input type="hidden" name="redirect" value="{abs_url('/thank-you/')}">
 <input type="hidden" name="form" value="{e(form_name)}">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<script>(function(f){{if(!f)return;f.addEventListener('submit',function(){{var g={{}};f.querySelectorAll('input[type=checkbox]:not([name=botcheck])').forEach(function(c){{(g[c.name]=g[c.name]||[]);if(c.checked)g[c.name].push(c.value);c.disabled=true;}});Object.keys(g).forEach(function(n){{var h=document.createElement('input');h.type='hidden';h.name=n;h.value=g[n].join(', ');f.appendChild(h);}});}});}})(document.currentScript.closest('form'));</script>"""
 
 
 def field(label, name, kind="text", required=False, hint="", auto="", options=None, rows=None):
@@ -1226,7 +1229,7 @@ def build_misc():
 <h2>Information we collect</h2>
 <p>When you submit a form, we receive the information you enter, such as your name, contact details, and message. We use it only to respond to you and to run our programs.</p>
 <h2>How forms are delivered</h2>
-<p>Website forms are delivered to our email through FormSubmit, a form delivery service. Donations are processed by Givebutter, which has its own privacy policy.</p>
+<p>Website forms are delivered to our email through Web3Forms, a form delivery service. Donations are processed by Givebutter, which has its own privacy policy.</p>
 <h2>What we don’t do</h2>
 <p>We never sell or trade your personal information. We don’t ask for passwords through this website, and mentors never collect or record passwords at clinics.</p>
 <h2>Analytics</h2>

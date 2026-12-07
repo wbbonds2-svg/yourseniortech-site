@@ -83,12 +83,14 @@
 <section class="section section--sky" id="form"><div class="wrap">
   <h2>Sponsorship form</h2>
   <p>Fields marked <span class="req">*</span> are required. Prefer paper? <a href="/assets/senior-tech-foundation-clinic-sponsorship-2026.pdf">Download the sponsorship packet (PDF)</a>.</p>
-  <form class="form" action="https://formsubmit.co/547601a2c102d2b013e12d7813b70b0e" method="POST" data-form="sponsorship">
-<input type="hidden" name="_subject" value="New Mobile Tech Clinic sponsorship form">
-<input type="hidden" name="_next" value="https://yourseniortech.org/thank-you/">
-<input type="hidden" name="_template" value="table">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form="sponsorship">
+<input type="hidden" name="access_key" value="c3897940-866a-4abb-a46a-ae58b444bd0f">
+<input type="hidden" name="subject" value="New Mobile Tech Clinic sponsorship form">
+<input type="hidden" name="from_name" value="Senior Tech Foundation website">
+<input type="hidden" name="redirect" value="https://yourseniortech.org/thank-you/">
 <input type="hidden" name="form" value="Sponsorship form">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<script>(function(f){if(!f)return;f.addEventListener('submit',function(){var g={};f.querySelectorAll('input[type=checkbox]:not([name=botcheck])').forEach(function(c){(g[c.name]=g[c.name]||[]);if(c.checked)g[c.name].push(c.value);c.disabled=true;});Object.keys(g).forEach(function(n){var h=document.createElement('input');h.type='hidden';h.name=n;h.value=g[n].join(', ');f.appendChild(h);});});})(document.currentScript.closest('form'));</script>
 <h3>1. Sponsor organization</h3>
 <div class="field"><label for="organization">Organization name <span class="req" aria-hidden="true">*</span></label><input id="organization" name="organization" type="text" required autocomplete="organization"></div>
 <div class="row-2"><div class="field"><label for="contact_person">Contact person <span class="req" aria-hidden="true">*</span></label><input id="contact_person" name="contact_person" type="text" required autocomplete="name"></div><div class="field"><label for="title">Title / role</label><input id="title" name="title" type="text" autocomplete="organization-title"></div></div>

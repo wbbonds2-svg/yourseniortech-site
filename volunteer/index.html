@@ -86,12 +86,14 @@
 <section class="section section--sky" id="apply"><div class="wrap">
   <h2>Apply to volunteer</h2>
   <p>Fields marked <span class="req">*</span> are required.</p>
-  <form class="form" action="https://formsubmit.co/547601a2c102d2b013e12d7813b70b0e" method="POST" data-form="volunteer">
-<input type="hidden" name="_subject" value="New student volunteer application">
-<input type="hidden" name="_next" value="https://yourseniortech.org/thank-you/">
-<input type="hidden" name="_template" value="table">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form="volunteer">
+<input type="hidden" name="access_key" value="c3897940-866a-4abb-a46a-ae58b444bd0f">
+<input type="hidden" name="subject" value="New student volunteer application">
+<input type="hidden" name="from_name" value="Senior Tech Foundation website">
+<input type="hidden" name="redirect" value="https://yourseniortech.org/thank-you/">
 <input type="hidden" name="form" value="Volunteer application">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<script>(function(f){if(!f)return;f.addEventListener('submit',function(){var g={};f.querySelectorAll('input[type=checkbox]:not([name=botcheck])').forEach(function(c){(g[c.name]=g[c.name]||[]);if(c.checked)g[c.name].push(c.value);c.disabled=true;});Object.keys(g).forEach(function(n){var h=document.createElement('input');h.type='hidden';h.name=n;h.value=g[n].join(', ');f.appendChild(h);});});})(document.currentScript.closest('form'));</script>
 <div class="row-2"><div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div></div>
 <div class="row-2"><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div><div class="field"><label for="city">City <span class="req" aria-hidden="true">*</span></label><input id="city" name="city" type="text" required autocomplete="address-level2"></div></div>
 <div class="row-2"><div class="field"><label for="school">School <span class="req" aria-hidden="true">*</span></label><input id="school" name="school" type="text" required></div><div class="field"><label for="grade">Grade or year <span class="req" aria-hidden="true">*</span></label><select id="grade" name="grade" required><option value="">Choose one</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option><option>College</option><option>Other</option></select></div></div>
